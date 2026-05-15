@@ -190,19 +190,18 @@
     /* Container untuk mobil yang bergerak saat scroll */
     .spklu-hero__car-track {
       position: absolute;
-      bottom: 8%;
+      bottom: 4%;
       left: 0; right: 0;
-      height: 160px;
+      height: 460px;
       z-index: 4;
       pointer-events: none;
       overflow: hidden;
     }
 
-    /* SVG mobil listrik — digerakkan JS */
     .spklu-hero__car {
       position: absolute;
       bottom: 0;
-      width: 280px;
+      width: 560px;
       /* Mulai dari luar kiri */
       left: -320px;
       filter: drop-shadow(0 8px 24px rgba(0,102,255,0.5));

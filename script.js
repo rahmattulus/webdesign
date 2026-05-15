@@ -54,17 +54,6 @@
         // Mobil mulai dari luar kiri (-280px), bergerak ke kanan melewati seluruh lebar + 280px
         const roadX = -280 + roadProgress * (winW + 560);
         roadCar.style.left = roadX + 'px';
-
-        // Animasi roda berputar berdasarkan jarak tempuh
-        // Putaran = jarak / keliling roda (r≈20px → 2π×20 ≈ 125.6px)
-        const wheelAngle = (roadX / 125.6) * (180 / Math.PI);
-        const wheels = roadCar.querySelectorAll('circle[r="20"]');
-        wheels.forEach(w => {
-          // rotate pada center masing-masing roda
-          const cx = parseFloat(w.getAttribute('cx'));
-          const cy = parseFloat(w.getAttribute('cy'));
-          w.setAttribute('transform', `rotate(${wheelAngle}, ${cx}, ${cy})`);
-        });
       }
     }
 
