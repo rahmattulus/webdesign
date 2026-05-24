@@ -54,8 +54,11 @@
       background: rgba(255,255,255,0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 1px 0 rgba(0,102,255,0.08), var(--shadow-soft);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), var(--shadow-soft);
       padding: 14px 6vw;
+      margin: 0vw 1.5vw 0vw 1.5vw;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
     }
     .spklu-nav__logo {
       font-family: var(--font-head);
@@ -121,8 +124,6 @@
 
     /* ============================================================
        PARALLAX HERO SECTION
-       Teknik: perspective + translateZ pada layer background.
-       Container di-overflow:hidden agar layer tidak meluber.
     ============================================================ */
     .spklu-hero {
       position: relative;
@@ -191,7 +192,8 @@
     .spklu-hero__car-track {
       position: absolute;
       bottom: 4%;
-      left: 0; right: 0;
+      left: -26vw; 
+      right: 0;
       height: 460px;
       z-index: 4;
       pointer-events: none;
@@ -595,297 +597,6 @@
       font-size: 0.88rem;
       color: rgba(255,255,255,0.5);
       line-height: 1.7;
-    }
-
-    /* ============================================================
-       PARALLAX ROAD SECTION — Mobil berjalan saat scroll
-    ============================================================ */
-    .spklu-road-section {
-      position: relative;
-      height: 400px;
-      overflow: hidden;
-      background: linear-gradient(to bottom, #e8f4fd 0%, #c7e2f5 100%);
-      display: flex;
-      align-items: center;
-    }
-    /* Matahari */
-    .spklu-road-section__sun {
-      position: absolute;
-      top: 15%;
-      right: 12%;
-      width: 90px; height: 90px;
-      background: radial-gradient(circle, #ffe066 30%, #ff9d00 100%);
-      border-radius: 50%;
-      box-shadow: 0 0 60px #ffcf4488;
-    }
-    /* Awan */
-    .spklu-road-section__cloud {
-      position: absolute;
-      background: #fff;
-      border-radius: 50px;
-    }
-    .cloud-1 { top: 18%; left: 8%; width: 120px; height: 36px; opacity: 0.8; }
-    .cloud-1::before {
-      content: '';
-      position: absolute;
-      top: -18px; left: 20px;
-      width: 60px; height: 60px;
-      background: #fff;
-      border-radius: 50%;
-    }
-    .cloud-1::after {
-      content: '';
-      position: absolute;
-      top: -10px; left: 54px;
-      width: 44px; height: 44px;
-      background: #fff;
-      border-radius: 50%;
-    }
-    .cloud-2 { top: 10%; left: 42%; width: 160px; height: 42px; opacity: 0.6; }
-    .cloud-2::before {
-      content: '';
-      position: absolute;
-      top: -22px; left: 28px;
-      width: 70px; height: 70px;
-      background: #fff;
-      border-radius: 50%;
-    }
-    /* Jalan */
-    .spklu-road-section__road {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 110px;
-      background: #334155;
-    }
-    .spklu-road-section__road::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 0; right: 0;
-      height: 6px;
-      background: repeating-linear-gradient(
-        90deg,
-        #f1f5f9 0px, #f1f5f9 60px,
-        transparent 60px, transparent 110px
-      );
-      transform: translateY(-50%);
-      animation: roadDash 0.6s linear infinite;
-    }
-    .spklu-road-section__road::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: #f97316;
-    }
-    /* Lampu jalan */
-    .spklu-road-section__poles {
-      position: absolute;
-      bottom: 110px; left: 0; right: 0;
-      display: flex;
-      justify-content: space-around;
-      pointer-events: none;
-    }
-    .spklu-road-section__pole {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .pole-stick {
-      width: 4px; height: 60px;
-      background: #475569;
-      border-radius: 2px;
-    }
-    .pole-light {
-      width: 16px; height: 8px;
-      background: linear-gradient(135deg, #fef08a, #f59e0b);
-      border-radius: 4px;
-      box-shadow: 0 0 12px #f59e0b99;
-    }
-
-    /* Mobil utama di road section */
-    .spklu-road-section__car {
-      position: absolute;
-      bottom: 110px;
-      left: -280px;
-      width: 260px;
-      z-index: 5;
-      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.25));
-      will-change: transform;
-    }
-
-    /* Pohon dekoratif */
-    .spklu-road-section__trees {
-      position: absolute;
-      bottom: 100px; left: 0; right: 0;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 4%;
-      pointer-events: none;
-    }
-
-    /* ============================================================
-       CALCULATOR SECTION
-    ============================================================ */
-    .spklu-calc {
-      background: var(--clr-bg);
-    }
-    .spklu-calc__layout {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 80px;
-      align-items: center;
-      margin-top: 60px;
-    }
-    /* Panel instrumen kalkulator */
-    .spklu-calc__panel {
-      background: var(--clr-text);
-      border-radius: var(--radius);
-      padding: 40px 36px;
-      box-shadow: 0 20px 60px rgba(30,41,59,0.2);
-      border: 1px solid rgba(0,102,255,0.2);
-      position: relative;
-      overflow: hidden;
-    }
-    .spklu-calc__panel::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--clr-blue), var(--clr-cyan));
-    }
-    .spklu-calc__panel-title {
-      font-family: var(--font-head);
-      font-size: 1rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--clr-cyan);
-      margin-bottom: 28px;
-    }
-    .spklu-calc__field {
-      margin-bottom: 20px;
-    }
-    .spklu-calc__label {
-      display: block;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.45);
-      margin-bottom: 8px;
-    }
-    .spklu-calc__input {
-      width: 100%;
-      padding: 14px 18px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(0,102,255,0.25);
-      border-radius: 10px;
-      color: #fff;
-      font-family: var(--font-head);
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      outline: none;
-      transition: border var(--transition);
-      -moz-appearance: textfield;
-    }
-    .spklu-calc__input::-webkit-inner-spin-button,
-    .spklu-calc__input::-webkit-outer-spin-button { -webkit-appearance: none; }
-    .spklu-calc__input:focus { border-color: var(--clr-blue); }
-    .spklu-calc__select {
-      width: 100%;
-      padding: 14px 18px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(0,102,255,0.25);
-      border-radius: 10px;
-      color: #fff;
-      font-family: var(--font-head);
-      font-size: 1rem;
-      outline: none;
-      cursor: pointer;
-      transition: border var(--transition);
-    }
-    .spklu-calc__select option { background: #1e293b; }
-    .spklu-calc__select:focus { border-color: var(--clr-blue); }
-
-    /* Hasil kalkulasi */
-    .spklu-calc__result {
-      margin-top: 28px;
-      padding: 24px;
-      background: linear-gradient(135deg, rgba(0,102,255,0.15), rgba(8,145,178,0.1));
-      border: 1px solid rgba(0,102,255,0.3);
-      border-radius: 12px;
-      text-align: center;
-    }
-    .spklu-calc__result-label {
-      font-size: 0.7rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--clr-cyan);
-    }
-    .spklu-calc__result-value {
-      font-family: var(--font-head);
-      font-size: 3rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1;
-      margin: 8px 0 4px;
-      transition: all 0.3s ease;
-    }
-    .spklu-calc__result-unit {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.5);
-    }
-
-    /* Gauge visual */
-    .spklu-calc__gauge {
-      margin-top: 20px;
-      height: 6px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .spklu-calc__gauge-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--clr-blue), var(--clr-cyan));
-      border-radius: 6px;
-      transition: width 0.5s cubic-bezier(0.22,1,0.36,1);
-      width: 0%;
-    }
-
-    /* Info di samping kalkulator */
-    .spklu-calc__info p {
-      font-size: 1rem;
-      line-height: 1.8;
-      color: var(--clr-muted);
-      margin-top: 16px;
-    }
-    .spklu-calc__tips {
-      margin-top: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .spklu-calc__tip {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-    .spklu-calc__tip-icon {
-      width: 36px; height: 36px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #eff6ff, #dbeafe);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      font-size: 1rem;
-    }
-    .spklu-calc__tip-text {
-      font-size: 0.88rem;
-      color: var(--clr-muted);
-      line-height: 1.6;
-    }
-    .spklu-calc__tip-title {
-      font-weight: 600;
-      color: var(--clr-text);
-      font-size: 0.9rem;
     }
 
     /* ============================================================

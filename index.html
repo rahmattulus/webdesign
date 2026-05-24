@@ -19,10 +19,9 @@
     <ul class="spklu-nav__links">
       <li><a href="#tentang">Tentang</a></li>
       <li><a href="#layanan">Layanan</a></li>
-      <li><a href="#kalkulator">Kalkulator</a></li>
       <li><a href="#lokasi">Lokasi</a></li>
     </ul>
-    <a href="#kalkulator" class="spklu-nav__cta">Cek Daya</a>
+    <a href="#" class="spklu-nav__cta">Login</a>
   </nav>
 
   <!-- ============================================================
@@ -196,93 +195,6 @@
           <p class="spklu-services__card-desc">
             Solusi white-label untuk mall, hotel, dan kawasan industri. Hubungi tim kami.
           </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CALCULATOR SECTION
-  ============================================================ -->
-  <section class="section spklu-calc" id="kalkulator">
-    <div>
-      <p class="section-label io-fade-up">SPKLU Calculator</p>
-      <h2 class="section-title io-fade-up">
-        Hitung Jarak<br><span>Tempuh Anda</span>
-      </h2>
-    </div>
-    <div class="spklu-calc__layout">
-
-      <!-- Panel Kalkulator -->
-      <div class="spklu-calc__panel io-fade-left">
-        <div class="spklu-calc__panel-title">⚡ Power → Distance Panel</div>
-
-        <div class="spklu-calc__field">
-          <label class="spklu-calc__label" for="daya-input">Daya Baterai (kWh)</label>
-          <input class="spklu-calc__input" type="number" id="daya-input" placeholder="contoh: 60" min="1" max="200" value="60" />
-        </div>
-
-        <div class="spklu-calc__field">
-          <label class="spklu-calc__label" for="persen-input">Kapasitas Terisi (%)</label>
-          <input class="spklu-calc__input" type="number" id="persen-input" placeholder="contoh: 80" min="1" max="100" value="80" />
-        </div>
-
-        <div class="spklu-calc__field">
-          <label class="spklu-calc__label" for="tipe-select">Tipe Kendaraan</label>
-          <select class="spklu-calc__select" id="tipe-select">
-            <option value="6">🏍️ Motor Listrik (6 km/kWh)</option>
-            <option value="7" selected>🚗 Sedan / City Car (7 km/kWh)</option>
-            <option value="5">🚙 SUV / MPV Listrik (5 km/kWh)</option>
-            <option value="3">🚌 Bus Listrik (3 km/kWh)</option>
-            <option value="4">🚚 Truk Listrik (4 km/kWh)</option>
-          </select>
-        </div>
-
-        <!-- Hasil -->
-        <div class="spklu-calc__result">
-          <div class="spklu-calc__result-label">Estimasi Jarak Tempuh</div>
-          <div class="spklu-calc__result-value" id="calc-result">336</div>
-          <div class="spklu-calc__result-unit">kilometer</div>
-          <div class="spklu-calc__gauge">
-            <div class="spklu-calc__gauge-fill" id="gauge-fill"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Info Samping -->
-      <div class="spklu-calc__info io-fade-right">
-        <p class="section-label">Cara Hitung</p>
-        <h3 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem)">
-          Transparan &<br><span>Akurat</span>
-        </h3>
-        <p>
-          Kalkulator ini menggunakan formula sederhana berdasarkan efisiensi rata-rata kendaraan listrik di kondisi jalan normal. Hasil adalah estimasi; faktor cuaca, kecepatan, dan AC dapat mempengaruhi jarak aktual.
-        </p>
-        <p style="margin-top:10px; font-family:var(--font-head); color:var(--clr-blue); font-size:1rem; letter-spacing:1px;">
-          Jarak = (kWh x % / 100) x Efisiensi (km/kWh)
-        </p>
-        <div class="spklu-calc__tips">
-          <div class="spklu-calc__tip">
-            <!-- <div class="spklu-calc__tip-icon">🌡️</div> -->
-            <div>
-              <div class="spklu-calc__tip-title">Pengaruh Suhu</div>
-              <div class="spklu-calc__tip-text">Suhu di bawah 15°C atau di atas 35°C dapat mengurangi jangkauan hingga 20%.</div>
-            </div>
-          </div>
-          <div class="spklu-calc__tip">
-            <!-- <div class="spklu-calc__tip-icon">💨</div> -->
-            <div>
-              <div class="spklu-calc__tip-title">Eco Driving</div>
-              <div class="spklu-calc__tip-text">Berkendara di kecepatan 60–80 km/jam memaksimalkan efisiensi baterai.</div>
-            </div>
-          </div>
-          <div class="spklu-calc__tip">
-            <!-- <div class="spklu-calc__tip-icon">🔋</div> -->
-            <div>
-              <div class="spklu-calc__tip-title">Siklus Baterai</div>
-              <div class="spklu-calc__tip-text">Isi daya di rentang 20–80% untuk menjaga umur panjang baterai.</div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
